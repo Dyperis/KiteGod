@@ -1,0 +1,15 @@
+# Godot
+.godot/
+/android/
+export_presets.cfg
+build/
+
+# .NET
+bin/
+obj/
+*.user
+.vs/
+.vscode/
+.idea/
+
+.DS_Store

@@ -1,0 +1,72 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://src/View/GameView.cs" id="1"]
+[ext_resource type="Script" path="res://src/View/WorldView.cs" id="2"]
+[ext_resource type="Script" path="res://src/View/MapView.cs" id="3"]
+[ext_resource type="Script" path="res://src/View/ScreenView.cs" id="4"]
+
+[sub_resource type="StyleBoxFlat" id="bar"]
+bg_color = Color(0.0784314, 0.0784314, 0.0784314, 1)
+content_margin_top = 6.0
+content_margin_bottom = 6.0
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("1")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="World" type="Node2D" parent="."]
+script = ExtResource("2")
+
+[node name="Map" type="Node2D" parent="World"]
+show_behind_parent = true
+script = ExtResource("3")
+
+[node name="Screen" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("4")
+
+[node name="BottomBar" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("bar")
+
+[node name="Row" type="HBoxContainer" parent="BottomBar"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Label" type="Label" parent="BottomBar/Row"]
+layout_mode = 2
+text = "Controls:"
+
+[node name="WasdButton" type="Button" parent="BottomBar/Row"]
+layout_mode = 2
+focus_mode = 0
+toggle_mode = true
+text = "WASD"
+
+[node name="MouseButton" type="Button" parent="BottomBar/Row"]
+layout_mode = 2
+focus_mode = 0
+toggle_mode = true
+text = "MOUSE"
